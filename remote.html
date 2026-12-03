@@ -277,7 +277,7 @@ function triggerCooldown() {
     }
 }*/
 // --- Live Highlighter (Forward-Only) ---
-let lastMatchIndex = 0; // Tracks your furthest position in the script
+/*let lastMatchIndex = 0; // Tracks your furthest position in the script
 
 function updateTeleprompterHighlight(transcriptText) {
     if (!rawScript || transcriptText.length < 4) return;
@@ -310,6 +310,74 @@ function updateTeleprompterHighlight(transcriptText) {
             lastMatchIndex = validMatch.index;
 
             // Slice the raw script to inject the highlight only at this specific forward index
+            const before = rawScript.slice(0, validMatch.index);
+            const matchedString = rawScript.slice(validMatch.index, validMatch.index + validMatch[0].length);
+            const after = rawScript.slice(validMatch.index + validMatch[0].length);
+
+            scriptEl.innerHTML = before + '<span class="highlight">' + matchedString + '</span>' + after;
+            
+            const mark = scriptEl.querySelector('.highlight');
+            if (mark) {
+                mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    } catch (err) {
+        // Ignore regex generation errors
+    }
+}*/
+// --- Live Highlighter (Forward-Only with 20-Word Window) ---
+let lastMatchIndex = 0;
+const MAX_WORDS_AHEAD = 20; // Adjust during rehearsal if needed
+
+function getWindowEndIndex(text, startIndex, maxWords) {
+    const slice = text.slice(startIndex);
+    // Count actual words while skipping HTML tags (e.g., <b>, <i>)
+    const tokenRegex = /<[^>]+>|(\S+)/g;
+    let wordCount = 0;
+    let token;
+
+    while ((token = tokenRegex.exec(slice)) !== null) {
+        if (token[1]) {
+            wordCount++;
+            if (wordCount >= maxWords) {
+                return startIndex + token.index + token[0].length;
+            }
+        }
+    }
+    return text.length;
+}
+
+function updateTeleprompterHighlight(transcriptText) {
+    if (!rawScript || transcriptText.length < 4) return;
+    
+    const words = transcriptText.trim().split(/\s+/);
+    const searchPhrase = words.slice(-4).join(' ');
+    if (searchPhrase.length < 4) return;
+
+    const escapedWords = searchPhrase.split(' ').map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const regexStr = escapedWords.join('[\\s\\W]+');
+    
+    const searchStart = Math.max(0, lastMatchIndex - 30);
+    const searchEnd = getWindowEndIndex(rawScript, lastMatchIndex, MAX_WORDS_AHEAD);
+
+    try {
+        const regex = new RegExp(`(${regexStr})`, 'gi');
+        let match;
+        let validMatch = null;
+
+        while ((match = regex.exec(rawScript)) !== null) {
+            if (match.index > searchEnd) {
+                break; // Past the 20-word lookahead limit
+            }
+            if (match.index >= searchStart) {
+                validMatch = match;
+                break;
+            }
+        }
+
+        if (validMatch) {
+            lastMatchIndex = validMatch.index;
+
             const before = rawScript.slice(0, validMatch.index);
             const matchedString = rawScript.slice(validMatch.index, validMatch.index + validMatch[0].length);
             const after = rawScript.slice(validMatch.index + validMatch[0].length);
