@@ -88,6 +88,8 @@ function handleCue(action) {
         showVisual('vis-pallbearer');
 	} else if (action === 'gesture') {
         showVisual('vis-gesture');
+	} else if (action === 'group') {
+        showVisual('vis-group');
     } else if (action === 'wave-static') {
         showVisual('vis-wave');
         if (safVideo) {
