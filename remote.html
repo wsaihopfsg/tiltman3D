@@ -422,7 +422,7 @@ recognition.onresult = (event) => {
     if (transcriptClean.includes('sounds exactly like') || transcriptClean.includes('sound exactly like')) {
         sendAction('name');
         triggerCooldown();
-    } else if (transcriptClean.includes('stand on the lowest') || transcriptClean.includes('stand on lowest')) {
+    } else if (transcriptClean.includes('stand on the shelf') || transcriptClean.includes('stands on the shelf') || transcriptClean.includes('stand on the self')  || transcriptClean.includes('stands on the self')) {
         sendAction('lkk');
         triggerCooldown();
     } else if (transcriptClean.includes('staff told me') || transcriptClean.includes('stuff told me')) {
