@@ -327,7 +327,7 @@ function updateTeleprompterHighlight(transcriptText) {
 }*/
 // --- Live Highlighter (Forward-Only with 20-Word Window) ---
 let lastMatchIndex = 0;
-const MAX_WORDS_AHEAD = 20; // Adjust during rehearsal if needed
+const MAX_WORDS_AHEAD = 30; // Adjust during rehearsal if needed
 
 function getWindowEndIndex(text, startIndex, maxWords) {
     const slice = text.slice(startIndex);
