@@ -463,7 +463,7 @@ recognition.onresult = (event) => {
     } else if (transcriptClean.includes('funeral service') || transcriptClean.includes('funeral services')) {
         sendAction('funeral');
         triggerCooldown();
-    } else if (transcriptClean.includes('weight distribution') || transcriptClean.includes('weights distribution') || transcriptClean.includes('wait distribution')) {
+    } else if (transcriptClean.includes('coffin') || transcriptClean.includes('coffins')) {
         sendAction('pallbearer');
         triggerCooldown();
 	} else if (transcriptClean.includes('gesture') || transcriptClean.includes('gestures')) {
