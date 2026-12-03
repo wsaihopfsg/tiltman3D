@@ -437,7 +437,7 @@ recognition.onresult = (event) => {
     } else if (transcriptClean.includes('low wall') || transcriptClean.includes('low wall')) {
         sendAction('low-wall');
         triggerCooldown();
-    } else if (transcriptClean.includes('wearing camouflage uniforms') || transcriptClean.includes('wearing camouflage uniform')) {
+    } else if (transcriptClean.includes('wearing camouflage') || transcriptClean.includes('wearing camouflaged')) {
         sendAction('aussie');
         triggerCooldown();
     } else if (transcriptClean.includes('firing position') || transcriptClean.includes('firing positions') || transcriptClean.includes('fire position') || transcriptClean.includes('fire positions')) {
