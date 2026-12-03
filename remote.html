@@ -131,6 +131,7 @@
 			<button class="manual" onclick="sendAction('funeral')">14. Funeral</button>
 			<button class="manual" onclick="sendAction('pallbearer')">15. Pallbearer</button>
 			<button class="manual" onclick="sendAction('gesture')">16. Gesture</button>
+			<button class="manual" onclick="sendAction('group')">17. Group Photo</button>
             <button class="manual clear" onclick="sendAction('clear')">Clear Screen</button>
         </div>
 
@@ -467,6 +468,9 @@ recognition.onresult = (event) => {
         triggerCooldown();
 	} else if (transcriptClean.includes('gesture') || transcriptClean.includes('gestures')) {
         sendAction('gesture');
+        triggerCooldown();
+	} else if (transcriptClean.includes('group photos') || transcriptClean.includes('group photo')) {
+        sendAction('group');
         triggerCooldown();
     } else if (transcriptClean.includes('clear screen') || transcriptClean.includes('hide visual')) {
         sendAction('clear');
